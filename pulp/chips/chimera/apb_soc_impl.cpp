@@ -174,7 +174,7 @@ vp::IoReqStatus apb_soc_ctrl::req(vp::Block *__this, vp::IoReq *req)
   }
   else
   {
-      printf("UNRESOLVED %llx\n", offset);
+      _this->trace.warning("Unhandled APB_SOC register access at offset 0x%llx\n", offset);
   }
 
 
@@ -196,7 +196,7 @@ void apb_soc_ctrl::confreg_ext_sync(vp::Block *__this, uint32_t value)
 void apb_soc_ctrl::bootaddr_sync(vp::Block *__this, uint64_t value)
 {
   apb_soc_ctrl *_this = (apb_soc_ctrl *)__this;
-  printf("SET ENTRY %llx\n", value);
+  _this->trace.msg("[apb_soc_ctrl] Boot address set to 0x%llx\n", value);
   _this->bootaddr = value;
 }
 

@@ -25,30 +25,36 @@
 #include <stdio.h>
 #include <string.h>
 
-#define CHIMERA_SNITCH_BOOT_ADDR_OFFSET         0x0
-#define CHIMERA_SNITCH_INTR_HANDLER_ADDR_OFFSET 0x4
-#define CHIMERA_SNITCH_CLUSTER_0_RETURN_OFFSET  0x8
-#define CHIMERA_SNITCH_CLUSTER_1_RETURN_OFFSET  0xc
-#define CHIMERA_SNITCH_CLUSTER_2_RETURN_OFFSET  0x10
-#define CHIMERA_SNITCH_CLUSTER_3_RETURN_OFFSET  0x14
-#define CHIMERA_SNITCH_CLUSTER_4_RETURN_OFFSET  0x18
-#define CHIMERA_CLUSTER_0_CLK_GATE_EN_OFFSET    0x1c
-#define CHIMERA_CLUSTER_1_CLK_GATE_EN_OFFSET    0x20
-#define CHIMERA_CLUSTER_2_CLK_GATE_EN_OFFSET    0x24
-#define CHIMERA_CLUSTER_3_CLK_GATE_EN_OFFSET    0x28
-#define CHIMERA_CLUSTER_4_CLK_GATE_EN_OFFSET    0x2c
-#define CHIMERA_WIDE_MEM_CLUSTER_0_BYPASS_OFFSET  0x30
-#define CHIMERA_WIDE_MEM_CLUSTER_1_BYPASS_OFFSET  0x34
-#define CHIMERA_WIDE_MEM_CLUSTER_2_BYPASS_OFFSET  0x38
-#define CHIMERA_WIDE_MEM_CLUSTER_3_BYPASS_OFFSET  0x3c
-#define CHIMERA_WIDE_MEM_CLUSTER_4_BYPASS_OFFSET  0x40
-#define CHIMERA_CLUSTER_0_BUSY_OFFSET  0x44
-#define CHIMERA_CLUSTER_1_BUSY_OFFSET  0x48
-#define CHIMERA_CLUSTER_2_BUSY_OFFSET  0x4c
-#define CHIMERA_CLUSTER_3_BUSY_OFFSET  0x50
-#define CHIMERA_CLUSTER_4_BUSY_OFFSET  0x54
+#define CHIMERA_SNITCH_BOOT_ADDR_OFFSET                  0x0
+#define CHIMERA_SNITCH_CONFIGURABLE_BOOT_ADDR_OFFSET     0x4
+#define CHIMERA_SNITCH_INTR_HANDLER_ADDR_OFFSET          0x8
+#define CHIMERA_SNITCH_CLUSTER_0_RETURN_OFFSET           0xc
+#define CHIMERA_SNITCH_CLUSTER_1_RETURN_OFFSET           0x10
+#define CHIMERA_SNITCH_CLUSTER_2_RETURN_OFFSET           0x14
+#define CHIMERA_SNITCH_CLUSTER_3_RETURN_OFFSET           0x18
+#define CHIMERA_SNITCH_CLUSTER_4_RETURN_OFFSET           0x1c
+#define CHIMERA_RESET_CLUSTER_0_OFFSET                   0x20
+#define CHIMERA_RESET_CLUSTER_1_OFFSET                   0x24
+#define CHIMERA_RESET_CLUSTER_2_OFFSET                   0x28
+#define CHIMERA_RESET_CLUSTER_3_OFFSET                   0x2c
+#define CHIMERA_RESET_CLUSTER_4_OFFSET                   0x30
+#define CHIMERA_CLUSTER_0_CLK_GATE_EN_OFFSET             0x34
+#define CHIMERA_CLUSTER_1_CLK_GATE_EN_OFFSET             0x38
+#define CHIMERA_CLUSTER_2_CLK_GATE_EN_OFFSET             0x3c
+#define CHIMERA_CLUSTER_3_CLK_GATE_EN_OFFSET             0x40
+#define CHIMERA_CLUSTER_4_CLK_GATE_EN_OFFSET             0x44
+#define CHIMERA_WIDE_MEM_CLUSTER_0_BYPASS_OFFSET        0x48
+#define CHIMERA_WIDE_MEM_CLUSTER_1_BYPASS_OFFSET        0x4c
+#define CHIMERA_WIDE_MEM_CLUSTER_2_BYPASS_OFFSET        0x50
+#define CHIMERA_WIDE_MEM_CLUSTER_3_BYPASS_OFFSET        0x54
+#define CHIMERA_WIDE_MEM_CLUSTER_4_BYPASS_OFFSET        0x58
+#define CHIMERA_CLUSTER_0_BUSY_OFFSET                    0x5c
+#define CHIMERA_CLUSTER_1_BUSY_OFFSET                    0x60
+#define CHIMERA_CLUSTER_2_BUSY_OFFSET                    0x64
+#define CHIMERA_CLUSTER_3_BUSY_OFFSET                    0x68
+#define CHIMERA_CLUSTER_4_BUSY_OFFSET                    0x6c
 
-#define CHIMERA_NUM_REGS 22
+#define CHIMERA_NUM_REGS 28
 
 class chimera_reg_top : public vp::Component
 {
@@ -110,8 +116,8 @@ vp::IoReqStatus chimera_reg_top::req(vp::Block *__this, vp::IoReq *req)
 void chimera_reg_top::bootaddr_sync(vp::Block *__this, uint32_t value)
 {
   chimera_reg_top *_this = (chimera_reg_top *)__this;
-  printf("SET ENTRY %llx\n", value);
-//   _this->bootaddr = value;
+  _this->trace.msg("[chimera_reg_top] Boot address set to 0x%08x\n", value);
+  // _this->bootaddr = value;
 }
 
 void chimera_reg_top::reset(bool active)

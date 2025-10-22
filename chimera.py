@@ -90,6 +90,10 @@ class SnitchClusterGroup(gvsoc.systree.Component):
                                   base=cluster_start_addr[id],
                                   size=0x00200000,
                                   rm_base=False)
+            self.wide_axi.o_MAP(self.clusters[id].i_WIDE_INPUT(),
+                                base=cluster_start_addr[id],
+                                size=0x00200000,
+                                rm_base=False)
 
             # self.bind(self.narrow_axi, "mem_island", self, "mem_island_ext")
 
